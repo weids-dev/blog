@@ -1,0 +1,24 @@
+{% comment %}
+  Custom masthead — replaces Minimal Mistakes' default.
+  Three-slot layout mirroring blog.comma.ai's pattern:
+    left   : "BLOG" back-link (to site root)
+    center : WeidS mark → main site weids.dev
+    right  : "DEVELOPERS →" CTA → docs.weids.dev
+  Styling lives in assets/css/main.scss under `.masthead` / `.weids-nav`.
+{% endcomment %}
+
+<div class="masthead">
+  <div class="masthead__inner-wrap weids-nav">
+    <a class="weids-nav__logo" href="https://weids.dev" rel="noopener">
+      <img src="{{ '/assets/img/mark-white.svg' | relative_url }}" alt="" />
+      <span class="weids-nav__wordmark">WeidS Lab</span>
+    </a>
+    <a href="{{ '/' | relative_url }}" class="weids-nav__back">
+      <span>Blog</span>
+    </a>
+    <a class="weids-nav__cta" href="https://github.com/weids-dev/wrappers" target="_blank" rel="noopener noreferrer">
+      <span class="weids-nav__cta-label">Developers</span>
+      <span class="weids-nav__cta-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</div>

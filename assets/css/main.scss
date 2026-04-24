@@ -1,0 +1,648 @@
+---
+# Jekyll front-matter required so Jekyll compiles this as SCSS.
+search: false
+---
+
+@charset "utf-8";
+
+// -----------------------------------------------------------------------------
+// 1. WEIDS BRAND VARIABLES — mirror src/app.css in the main site.
+//    These must come BEFORE the Minimal Mistakes imports so that MM's
+//    `!default` variables pick up our values.
+// -----------------------------------------------------------------------------
+$weids-bg-base:      #06060c;
+$weids-fg-primary:   #f5f5f7;
+$weids-fg-muted:     rgba(245, 245, 247, 0.72);
+$weids-border:       rgba(255, 255, 255, 0.08);
+$weids-border-soft:  rgba(255, 255, 255, 0.12);
+$weids-red:          #e32029;
+
+// Font stacks — match blog.comma.ai exactly. They declare Inter/Monument
+// via @font-face but every actual body/heading/meta rule falls back to
+// the native system stack below, which is what actually renders.
+$sans-serif:         -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+$sans-serif-narrow:  $sans-serif;
+$monospace:          Monaco, Consolas, "Lucida Console", "SFMono-Regular", Menlo, monospace;
+$global-font-family: $sans-serif;
+$header-font-family: $sans-serif;
+
+// Content width — $max-width caps the outer chrome (masthead / footer);
+// $reading-width caps the content column shared by masthead inner content
+// and the post list. 1200px sits between comma.ai's ~972px and 140% of it.
+$max-width:          1440px;
+$reading-width:      1080px;
+
+// Link accent — brand red, subtle on rest, full on hover.
+$link-color:         mix(#000, $weids-red, 15%);
+$link-color-hover:   $weids-red;
+$link-color-visited: $link-color;
+
+// Slightly crisper body text color than MM's #3f3f3f default.
+$text-color:         #111115;
+
+// -----------------------------------------------------------------------------
+// 2. Pull in Minimal Mistakes (via remote_theme) with the light/default skin.
+// -----------------------------------------------------------------------------
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+// -----------------------------------------------------------------------------
+// 3. Post-import polish — global typographic tweaks to line weids.dev up.
+// -----------------------------------------------------------------------------
+// Responsive root font-size — mirrors blog.comma.ai exactly.
+// All rem/em units scale off this; desktop readers get the substantial
+// 22px body text that makes their posts feel so readable.
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+@media (min-width: 48em) {   // ≥ 768px
+  html { font-size: 18px; }
+}
+@media (min-width: 80em) {   // ≥ 1280px
+  html { font-size: 22px; }
+}
+
+body {
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+::selection {
+  background-color: rgba(227, 32, 41, 0.6);
+  color: #fff;
+}
+
+// Post titles / section headings — bold native sans, comma.ai-style scale.
+.page__title,
+.archive__item-title,
+h1, h2, h3, h4, h5, h6 {
+  font-family: $sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+h1 { font-size: 1.563em; }
+h2 { font-size: 1.25em; }
+h3 { font-size: 1.125em; }
+h4 { font-size: 1.0625em; }
+
+// Archive card title stays noticeably larger than body copy.
+.archive__item-title { font-size: 1.4em; }
+
+// Monospace for code + the masthead label text — use JetBrains Mono.
+code, pre, kbd, samp, var {
+  font-family: $monospace;
+  font-size: 0.92em;
+}
+
+// -----------------------------------------------------------------------------
+// 4. DARK CHROME (masthead + footer) — matched pair framing the white body.
+//    Both use the same bg, same border treatment, same small-label type.
+// -----------------------------------------------------------------------------
+%weids-chrome {
+  background-color: $weids-bg-base;
+  color: $weids-fg-primary;
+  font-family: $sans-serif;
+  // Subtle inner glow on the outward-facing edge, for depth.
+  box-shadow: none;
+}
+
+// Shared small-label typography (absolute px so it doesn't scale with root).
+%weids-chrome-label {
+  font-family: $sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+// ----- MASTHEAD -------------------------------------------------------------
+.masthead {
+  @extend %weids-chrome;
+  position: relative;
+  border-bottom: 1px solid $weids-border;
+  z-index: 20;
+
+  &__inner-wrap {
+    max-width: $reading-width;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 68px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+.weids-nav {
+  // DEVELOPERS pill — RIGHT slot. Styled to match weids.dev's top-right
+  // `.nav__cta`: red border, red tint bg, red text; fills full red on hover.
+  &__cta {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.62em 1.05em;
+    border: 1px solid $weids-red;
+    border-radius: 4px;
+    background-color: rgba(227, 32, 41, 0.08);
+    color: $weids-red;
+    font-family: $sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.22s ease, color 0.22s ease;
+
+    &:hover {
+      background-color: $weids-red;
+      color: #fff;
+      .weids-nav__cta-arrow { transform: translateX(2px); color: #fff; }
+    }
+  }
+
+  &__cta-label { letter-spacing: inherit; }
+
+  &__cta-arrow {
+    font-family: $sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: $weids-red;
+    transition: transform 0.22s ease, color 0.22s ease;
+  }
+
+  // BLOG — CENTER slot. "You are here" label for the blog subdomain.
+  &__back {
+    @extend %weids-chrome-label;
+    justify-self: center;
+    color: $weids-fg-primary;
+    text-decoration: none;
+    transition: color 0.18s ease;
+    &:hover { color: $weids-red; }
+  }
+
+  // WeidS Lab brand — LEFT slot. Logo + wordmark → back to main site.
+  &__logo {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: $weids-fg-primary;
+    text-decoration: none;
+    line-height: 1;
+    transition: opacity 0.18s ease;
+
+    img {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    &:hover { opacity: 0.82; }
+  }
+
+  &__wordmark {
+    font-family: $sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    text-transform: none;
+    color: $weids-fg-primary;
+  }
+}
+
+@media (max-width: 640px) {
+  .weids-nav__wordmark { display: none; }
+  .masthead__inner-wrap { padding: 0 1rem; }
+  .weids-nav__cta-label { display: none; }
+}
+
+// -----------------------------------------------------------------------------
+// 5. SHARED LAYOUT — center every page's content column in $reading-width.
+//    Covers home, archive, AND single post pages (the last one was missing).
+//    MM's defaults leave the column left-biased when no sidebar is rendered.
+// -----------------------------------------------------------------------------
+#main {
+  max-width: $reading-width;
+  margin: 0 auto;
+  padding: 2.5em 1.5rem 3em;
+}
+
+.layout--home .archive,
+.layout--archive .archive {
+  float: none;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+// Single post pages: fill the reading column, drop MM's sidebar gutter.
+.layout--single .page {
+  float: none;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+// Hide the author sidebar everywhere — we don't use it.
+.sidebar { display: none; }
+
+// Hide any stray empty <h1 id="page-title"> from MM's archive layout —
+// on the home page we don't want a page title above the post list.
+.layout--home .page__title,
+.layout--archive .page__title { display: none; }
+
+// Hide any stray empty <h1 id="page-title"> from MM's archive layout —
+// on the home page we don't want a page title above the post list.
+.layout--home .page__title,
+.layout--archive .page__title { display: none; }
+
+.archive__subtitle {
+  font-family: $monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: $weids-fg-muted;
+  color: rgba(17, 17, 21, 0.55);
+  border-bottom: 1px solid rgba(17, 17, 21, 0.1);
+  padding-bottom: 0.6em;
+  margin-bottom: 1.2em;
+}
+
+// List spacing — clear breathing room between post cards.
+.list__item { margin-bottom: 3rem; }
+
+// Cover image — comma.ai-style wide teaser above the title.
+.archive__item-teaser {
+  display: block;
+  width: 100%;
+  margin: 0 0 1.1em;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: rgba(17, 17, 21, 0.05);
+  line-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover img { transform: scale(1.02); }
+}
+
+.archive__item-title {
+  margin-top: 0.2em;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: none;
+    &:hover { color: $weids-red; }
+  }
+}
+
+// Description line under the archive title.
+.archive__item-desc {
+  margin: 0.45em 0 0.7em;
+  color: rgba(17, 17, 21, 0.62);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+// Reference-style card — for posts whose `link:` points to an external
+// source (e.g. org.weids.dev). Compact, citation-like; no hero image.
+.list__item--ref {
+  margin-bottom: 2rem;
+
+  .archive__item {
+    padding: 1.35rem 1.5rem 1.2rem;
+    border: 1px solid rgba(17, 17, 21, 0.12);
+    border-left: 3px solid $weids-red;
+    border-radius: 6px;
+    background-color: #fafafb;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+  .archive__item:hover {
+    border-color: rgba(17, 17, 21, 0.22);
+    border-left-color: $weids-red;
+    background-color: #f5f5f7;
+  }
+  .archive__item-title { font-size: 1.3rem; margin-top: 0; }
+  .archive__item-desc { color: rgba(17, 17, 21, 0.68); }
+  .page__meta { margin-top: 0.4em; }
+}
+
+// External-source reference in the meta row: "↗ org.weids.dev" pill.
+.page__meta-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: $weids-red;
+  text-decoration: none;
+  font-family: $monospace;
+  font-size: 0.92em;
+  letter-spacing: 0.01em;
+  transition: color 0.18s ease, transform 0.18s ease;
+
+  i { font-size: 0.85em; }
+  &:hover { color: $weids-red; transform: translate(1px, -1px); }
+}
+
+.page__meta {
+  font-family: $monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(17, 17, 21, 0.55);
+}
+
+// -----------------------------------------------------------------------------
+// 6. POST PAGE — refine the reading column for math-heavy content.
+// -----------------------------------------------------------------------------
+.page__content {
+  // Inherit root font-size (16/18/22 px responsive) — matches comma.ai.
+  line-height: 1.55;
+  letter-spacing: -0.003em;
+
+  p, ul, ol { margin: 0 0 1.1em; }
+
+  a {
+    color: mix(#000, $weids-red, 35%);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    &:hover { color: $weids-red; }
+  }
+
+  h1, h2, h3 { margin-top: 2.2em; }
+
+  blockquote {
+    border-left: 3px solid $weids-red;
+    padding-left: 1em;
+    color: rgba(17, 17, 21, 0.75);
+    font-style: normal;
+  }
+
+  code {
+    background-color: #e5e5ea;
+    color: #111115;
+    padding: 0.14em 0.42em;
+    border-radius: 3px;
+  }
+
+  pre {
+    background-color: #f3f3f5;
+    border: 1px solid #e0e0e5;
+    padding: 1em 1.1em;
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+
+  pre code {
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 7. SYNTAX HIGHLIGHTING — brand-accented light theme on top of Rouge.
+//    GitHub-light inspired, with $weids-red keywords to tie into the site.
+//    Overrides MM's default base16 palette (which reads muddy on white).
+// -----------------------------------------------------------------------------
+$syntax-text:    #24292e;
+$syntax-comment: #6a737d;
+$syntax-keyword: $weids-red;
+$syntax-string:  #032f62;
+$syntax-number:  #005cc5;
+$syntax-func:    #6f42c1;
+$syntax-type:    #b45309;
+$syntax-punct:   #5a6070;
+
+div.highlighter-rouge,
+figure.highlight {
+  background: #f7f7f9;
+  color: $syntax-text;
+  border: 1px solid #e5e5ea;
+  border-radius: 6px;
+  font-family: $monospace;
+  font-size: 0.82em;
+  line-height: 1.55;
+  margin: 1.2em 0;
+
+  > pre,
+  pre.highlight {
+    margin: 0;
+    padding: 0.95em 1.05em;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  code { background: transparent; padding: 0; color: inherit; }
+}
+
+.highlight {
+  // Comments
+  .c, .c1, .cm, .cd, .cp, .cpf, .cs { color: $syntax-comment; font-style: italic; }
+  // Keywords, control flow, declarations
+  .k, .kc, .kd, .kn, .kp, .kr, .kt, .kv { color: $syntax-keyword; font-weight: 600; }
+  // Operators, punctuation
+  .o, .ow { color: $syntax-keyword; }
+  .p, .pi { color: $syntax-punct; }
+  // Strings (incl. all sub-variants)
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: $syntax-string; }
+  // Numbers
+  .m, .mb, .mf, .mh, .mi, .mo, .il, .mx { color: $syntax-number; }
+  // Names
+  .n, .na, .nl, .nv, .vc, .vg, .vi, .vm { color: $syntax-text; }
+  .nb, .bp { color: $syntax-number; }
+  .nc, .ne, .nn { color: $syntax-type; font-weight: 600; }
+  .nd, .ni, .nt { color: $syntax-type; }
+  .nf, .py, .fm { color: $syntax-func; font-weight: 600; }
+  .no { color: $syntax-func; }
+  .nx { color: $syntax-text; }
+  // Generic (diff etc.)
+  .gd { color: #b31d28; background-color: #ffeef0; }
+  .gi { color: #22863a; background-color: #f0fff4; }
+  .gh { color: $syntax-number; font-weight: 600; }
+  .gu { color: $syntax-comment; font-weight: 600; }
+  .gs { font-weight: 600; }
+  .ge { font-style: italic; }
+  // Errors
+  .err { color: #b31d28; background-color: #ffeef0; }
+  // Whitespace / line numbers
+  .w { color: inherit; }
+  .gl, .lineno { color: $syntax-comment; user-select: none; }
+}
+
+// Inline code inside prose keeps its grey pill (defined in section 6).
+// Only the block variant gets syntax colors.
+
+// -----------------------------------------------------------------------------
+// 8. KaTeX display math.
+// -----------------------------------------------------------------------------
+.katex-display {
+  margin: 1.3em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+// -----------------------------------------------------------------------------
+// 9. FOOTER — matched pair with the masthead. Custom HTML in
+//    _includes/footer.html; this section styles the `.weids-foot__*` classes
+//    and inherits the shared dark-chrome background from %weids-chrome.
+// -----------------------------------------------------------------------------
+.page__footer {
+  @extend %weids-chrome;
+  border-top: 1px solid $weids-border;
+  color: $weids-fg-muted;
+  margin-top: 4em;
+
+  footer {
+    max-width: $reading-width;
+    margin: 0 auto;
+    padding: 2.4em 1.5rem 1.8em;
+  }
+
+  a { color: inherit; text-decoration: none; transition: color 0.18s ease; }
+  a:hover { color: $weids-red; }
+}
+
+.weids-foot__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.6em;
+  border-bottom: 1px solid $weids-border;
+}
+
+.weids-foot__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: $weids-fg-primary;
+  line-height: 1.25;
+
+  img {
+    width: 30px;
+    height: 30px;
+    display: block;
+    opacity: 0.95;
+  }
+
+  &:hover img { opacity: 1; }
+  &:hover { color: $weids-fg-primary; }
+}
+
+.weids-foot__brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.12em;
+}
+
+.weids-foot__wordmark {
+  font-family: $sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: $weids-fg-primary;
+}
+
+.weids-foot__tagline {
+  font-family: $sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: $weids-fg-muted;
+  letter-spacing: 0;
+}
+
+.weids-foot__links {
+  display: inline-flex;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li { margin: 0; }
+
+  a {
+    @extend %weids-chrome-label;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5em 0.8em;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: $weids-fg-muted;
+    transition:
+      color 0.18s ease,
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+
+    &:hover {
+      color: $weids-red;
+      border-color: $weids-red;
+      background-color: rgba(227, 32, 41, 0.08);
+    }
+
+    i { font-size: 13px; color: inherit; }
+    span { font-size: 11.5px; letter-spacing: 0.14em; }
+  }
+}
+
+.weids-foot__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.3em;
+  font-family: $sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.42);
+}
+
+.weids-foot__credit a {
+  color: rgba(245, 245, 247, 0.55);
+  border-bottom: 1px solid rgba(245, 245, 247, 0.18);
+  padding-bottom: 1px;
+  &:hover { color: $weids-red; border-bottom-color: $weids-red; }
+}
+
+@media (max-width: 640px) {
+  .weids-foot__inner {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 1.1rem;
+  }
+  .weids-foot__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6em;
+  }
+  .weids-foot__links {
+    flex-wrap: wrap;
+    a span { display: none; }
+    i { font-size: 14px; }
+  }
+}
+
+// MM emits additional elements in its stock footer structure that our
+// custom _includes/footer.html doesn't use; hide any that slip through.
+.page__footer-follow,
+.page__footer-copyright { display: none; }

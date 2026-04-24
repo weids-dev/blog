@@ -1,0 +1,101 @@
+## Site settings
+remote_theme            : "mmistakes/minimal-mistakes"
+minimal_mistakes_skin   : "default"   # white body — we override the masthead to be dark
+
+locale                  : "en-US"
+title                   : "WeidS Lab"
+title_separator         : "-"
+subtitle                : "Research notes from WeidS Lab"
+name                    : "WeidS Lab"
+description             : "Notes on verifiable computing, cryptography, and systems — from WeidS Lab."
+url                     : "https://blog.weids.dev"
+baseurl                 : ""
+repository              : "weids-dev/blog"
+words_per_minute        : 200
+
+## Reading / rendering
+markdown                : kramdown
+highlighter             : rouge
+lsi                     : false
+excerpt_separator       : "\n\n"
+incremental             : false
+
+kramdown:
+  input                 : GFM
+  hard_wrap             : false
+  auto_ids              : true
+  footnote_nr           : 1
+  entity_output         : as_char
+  toc_levels            : 1..6
+  smart_quotes          : lsquo,rsquo,ldquo,rdquo
+  enable_coderay        : false
+  # Leave math as literal $...$ / $$...$$ in the output so KaTeX auto-render
+  # (injected via _includes/head/custom.html) picks it up client-side.
+  math_engine           : null
+
+## Plugins
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-gist
+  - jemoji
+
+## Pagination
+paginate                : 5
+paginate_path           : "/page:num/"
+
+## Include posts whose date is in the future (Jekyll hides them by default).
+## Safe to leave on — posts still sort by date.
+future                  : true
+
+## Defaults — layout + read time + Disqus on + TOC sticky, author-less meta.
+defaults:
+  - scope:
+      path              : ""
+      type              : posts
+    values:
+      layout            : single
+      classes           : wide
+      read_time         : true
+      comments          : true
+      author            : "A. Wang"
+      share             : true
+      related           : false
+      toc               : true
+      toc_sticky        : true
+      show_date         : true
+
+## Comments — Disqus
+# To enable real comments:
+#   1. Sign up at https://disqus.com, register this site, pick a shortname.
+#   2. Paste the shortname below (e.g. "weids-lab").
+#   3. Leave `provider: disqus`. Posts inherit `comments: true` from defaults.
+# While `shortname` is empty, MM silently skips rendering the Disqus widget.
+comments:
+  provider              : "disqus"
+  disqus:
+    shortname           : ""   # TODO: set to your Disqus site shortname
+
+## Footer links (MM reads this)
+footer:
+  links:
+    - label             : "GitHub"
+      icon              : "fab fa-fw fa-github"
+      url               : "https://github.com/weids-dev"
+    - label             : "Website"
+      icon              : "fas fa-fw fa-globe"
+      url               : "https://weids.dev"
+    - label             : "Email"
+      icon              : "fas fa-fw fa-envelope"
+      url               : "mailto:hello@weids.dev"
+
+## Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - node_modules

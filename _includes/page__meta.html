@@ -1,0 +1,46 @@
+{% comment %}
+  Custom override of MM's page__meta.html — identical to upstream but inserts
+  an optional `author` span between the date and the read-time. Used on
+  single post pages. Archive cards have their own meta row inside
+  _includes/archive-single.html.
+{% endcomment %}
+
+{% assign locale = include.locale | default: site.locale %}
+{% assign document = post | default: page %}
+
+{% if document.read_time or document.show_date or document.author %}
+  <p class="page__meta">
+    {% if document.show_date and document.date %}
+      {% assign date = document.date %}
+      <span class="page__meta-date">
+        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+        {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+        <time datetime="{{ date | date_to_xmlschema }}">{{ date | date: date_format }}</time>
+      </span>
+    {% endif %}
+
+    {% if document.author %}
+      {% if document.show_date %}<span class="page__meta-sep"></span>{% endif %}
+      <span class="page__meta-author">
+        <i class="far fa-user" aria-hidden="true"></i>
+        {{ document.author }}
+      </span>
+    {% endif %}
+
+    {% if document.read_time %}
+      {% if document.show_date or document.author %}<span class="page__meta-sep"></span>{% endif %}
+      {% assign words_per_minute = document.words_per_minute | default: site.words_per_minute | default: 200 %}
+      {% assign words = document.content | strip_html | number_of_words %}
+      <span class="page__meta-readtime">
+        <i class="far fa-clock" aria-hidden="true"></i>
+        {% if words < words_per_minute %}
+          less than 1 minute read
+        {% elsif words == words_per_minute %}
+          1 minute read
+        {% else %}
+          {{ words | divided_by: words_per_minute }} minute read
+        {% endif %}
+      </span>
+    {% endif %}
+  </p>
+{% endif %}

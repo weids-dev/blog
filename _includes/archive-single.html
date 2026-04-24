@@ -1,0 +1,81 @@
+{% comment %}
+  Custom archive card — two variants driven by frontmatter:
+
+    - Standard post: `header.teaser` set, no `link:` → renders a big cover
+      image on top, title + date + read time below.
+
+    - Reference entry: `link:` set (and usually `source:` too, e.g.
+      "org.weids.dev"). Renders as a compact citation-style card: no hero
+      image, title is an external link, description shown, and a small
+      `↗ source` reference on the meta row.
+
+  Excerpt/description is shown when present. Setting `excerpt: ""` suppresses
+  it.
+{% endcomment %}
+
+{% if post.id %}
+  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
+{% else %}
+  {% assign title = post.title %}
+{% endif %}
+
+<div class="list__item{% if post.link %} list__item--ref{% endif %}">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    {% if post.header.teaser %}
+      <a href="{% if post.link %}{{ post.link }}{% else %}{{ post.url | relative_url }}{% endif %}"
+         class="archive__item-teaser"
+         {% if post.link %}target="_blank" rel="noopener noreferrer"{% endif %}
+         aria-hidden="true">
+        <img src="{{ post.header.teaser | relative_url }}" alt="" />
+      </a>
+    {% endif %}
+
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      {% if post.link %}
+        <a href="{{ post.link }}" target="_blank" rel="noopener noreferrer">{{ title }}</a>
+      {% else %}
+        <a href="{{ post.url | relative_url }}" rel="permalink">{{ title }}</a>
+      {% endif %}
+    </h2>
+
+    {% if post.excerpt and post.excerpt != "" %}
+      <p class="archive__item-desc" itemprop="description">
+        {{ post.excerpt | markdownify | remove: "<p>" | remove: "</p>" }}
+      </p>
+    {% endif %}
+
+    <p class="page__meta">
+      {% if post.date %}
+        <span class="page__meta-date">
+          <i class="far fa-calendar-alt" aria-hidden="true"></i>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+        </span>
+      {% endif %}
+
+      {% if post.author %}
+        <span class="page__meta-sep"></span>
+        <span class="page__meta-author">
+          <i class="far fa-user" aria-hidden="true"></i>
+          {{ post.author }}
+        </span>
+      {% endif %}
+
+      {% if post.link and post.source %}
+        <span class="page__meta-sep"></span>
+        <a class="page__meta-ref" href="{{ post.link }}" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+          <span>{{ post.source }}</span>
+        </a>
+      {% elsif post.read_time or site.read_time %}
+        <span class="page__meta-sep"></span>
+        <span class="page__meta-readtime">
+          <i class="far fa-clock" aria-hidden="true"></i>
+          {% assign words_per_minute = site.words_per_minute | default: 200 %}
+          {% assign minutes = post.content | strip_html | number_of_words | divided_by: words_per_minute %}
+          {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+          {{ minutes }} minute read
+        </span>
+      {% endif %}
+    </p>
+  </article>
+</div>

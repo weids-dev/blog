@@ -1,0 +1,38 @@
+{% comment %}
+  Custom footer CONTENT — replaces Minimal Mistakes' default footer.html.
+  IMPORTANT: MM's `_layouts/default.html` already wraps this include inside
+  `<div id="footer" class="page__footer"><footer>...</footer></div>`, so
+  this file must emit ONLY the inner content (no extra wrappers), otherwise
+  we get a doubled `#footer` + `<footer>` pair in the DOM.
+{% endcomment %}
+
+<div class="weids-foot__inner">
+  <a class="weids-foot__brand" href="{{ '/' | relative_url }}">
+    <img src="{{ '/assets/img/mark-white.svg' | relative_url }}" alt="" />
+    <span class="weids-foot__brand-text">
+      <span class="weids-foot__wordmark">WeidS Lab</span>
+      <span class="weids-foot__tagline">Research notes on verifiable computing</span>
+    </span>
+  </a>
+
+  <ul class="weids-foot__links">
+    {% for link in site.footer.links %}
+      <li>
+        <a href="{{ link.url }}" {% if link.url contains '://' %}rel="noopener"{% endif %}>
+          {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
+          <span>{{ link.label }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="weids-foot__meta">
+  <span class="weids-foot__copy">&copy; {{ site.time | date: '%Y' }} WeidS Lab &middot; Hong Kong</span>
+  <span class="weids-foot__sep" aria-hidden="true"></span>
+  <span class="weids-foot__credit">
+    Built with <a href="https://jekyllrb.com" rel="noopener">Jekyll</a>
+    &middot;
+    <a href="https://weids.dev" rel="noopener">weids.dev</a>
+  </span>
+</div>
