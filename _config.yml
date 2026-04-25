@@ -68,16 +68,22 @@ defaults:
       toc_sticky        : true
       show_date         : true
 
-## Comments — Disqus
-# To enable real comments:
-#   1. Sign up at https://disqus.com, register this site, pick a shortname.
-#   2. Paste the shortname below (e.g. "weids-lab").
-#   3. Leave `provider: disqus`. Posts inherit `comments: true` from defaults.
-# While `shortname` is empty, MM silently skips rendering the Disqus widget.
+## Comments — Giscus (GitHub Discussions backed; matches blog.comma.ai pattern).
+## Repo + category + IDs come from https://giscus.app for `weids-dev/blog`.
 comments:
-  provider              : "disqus"
-  disqus:
-    shortname           : ""   # TODO: set to your Disqus site shortname
+  provider              : "giscus"
+  giscus:
+    repo_id             : "R_kgDOSLx4jw"
+    category_name       : "blog"
+    category_id         : "DIC_kwDOSLx4j84C7qbF"
+    discussion_term     : "pathname"
+    strict              : "0"
+    reactions_enabled   : "1"
+    emit_metadata       : "0"
+    input_position      : "bottom"
+    theme               : "light"
+    lang                : "en"
+    lazy                : true
 
 ## Footer links (MM reads this)
 footer:
