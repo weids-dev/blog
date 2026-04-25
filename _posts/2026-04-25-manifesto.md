@@ -9,8 +9,8 @@ header:
 
 Wrappers is a C++ library for verifiable computing.
 
-The target is simple to state: a programmer writes a computation, marks a
-value as traced, and runs the program natively on whatever hardware is at
+The target is simple to state: a programmer writes a computation, **marks a
+value as traced**, and runs the program natively on whatever hardware is at
 hand &#x2014; a laptop, a server, a phone. When the program finishes, its
 output comes with a proof that the output follows from the inputs under
 the program as written. Anyone with the source code can regenerate and
@@ -32,9 +32,9 @@ flows*, and *who can generate and re-verify the proofs themselves*,
 becomes a systemic one.
 
 The failure mode of infrastructure at this scale is rarely cryptographic.
-It is operational: the most centralized component in a nominally
-decentralized system determines its security. The [KelpDAO incident of April
-2026](https://x.com/LayerZero_Core/status/2046081551574983137) is a concrete and recent instance. LayerZero's DVN architecture
+It is operational: **the most centralized component in a nominally
+decentralized system determines its security**. The [KelpDAO incident of April
+2026](https://x.com/LayerZero_Core/status/2046081551574983137) is a recent instance. LayerZero's DVN architecture
 distributes message attestation across multiple independent validators,
 each running its own infrastructure &#x2014; yet those validators depended on
 off-chain data sources that were not verified end-to-end by the
@@ -82,7 +82,7 @@ point in a sufficiently large finite field, cannot hide a disagreement
 with the correct polynomial for long. From this observation alone, an
 interactive proof can reduce a claim about a sum over an exponentially
 large set to a single polynomial evaluation. The resulting proof system
-is post-quantum secure &#x2014; it uses no elliptic-curve assumption, no
+is **post-quantum secure** &#x2014; it uses no elliptic-curve assumption, no
 trusted setup, and no structured reference string.
 
 From the programmer's perspective, the library is one type import and a
@@ -111,31 +111,33 @@ the program.
 
 Three words carry the thesis.
 
-*Optional.* Proof is not an environment, a virtual machine, or a runtime
-setting. It is a local property of specific values, entered by the act
-of typing something as `Traced<T>`. A program may have one traced
-variable, twenty, or none. Values typed as plain `int` are ordinary
-native integers and do not participate in the proof. The programmer
-draws the boundary by deciding which values deserve to be traced.
+***Optional.*** Proof is not an environment, a virtual machine, or a
+runtime setting. It is a local property of specific values, entered by
+the act of typing something as `Traced<T>`. A program may have one
+traced variable, twenty, or none. Values typed as plain `int` are
+ordinary native integers and do not participate in the proof. The
+programmer draws the boundary by deciding which values deserve to be
+traced; everything else runs as ordinary native code.
 
-*Application-level.* What is traced is the application's own arithmetic
-&#x2014; the loop, the multiplications, the accumulation &#x2014; not the
-operating system's syscalls, not the compiler's lowered instructions,
-not the CPU's microarchitectural state. The proof attests that `sum`
-equals the sum of the squared indices, as written in the source, not
-that the CPU executed a particular sequence of RISC-V instructions. The
-boundary is visible in the source code.
+***Application-level.*** What is traced is the application's own
+arithmetic &#x2014; the loop, the multiplications, the accumulation &#x2014; not
+the operating system's syscalls, not the compiler's lowered
+instructions, not the CPU's microarchitectural state. The proof
+attests that `sum` equals the sum of the squared indices, as written
+in the source, not that the CPU executed a particular sequence of
+RISC-V instructions. The boundary lives in the source code, where any
+reader can see exactly what is being claimed and what is not.
 
-*Executor-agnostic.* The program compiles and runs under any standard
+***Executor-agnostic.*** The program compiles and runs under any standard
 C++ toolchain, on any machine. There is no zkVM to install, no
 specialized validator cluster to join, no coordination protocol to
-participate in. Once the source code is public, any observer &#x2014; a user
-auditing the result, a counterparty checking a settlement figure, a
-researcher reproducing an experiment &#x2014; can recompile and regenerate
-the proof on their own laptop, in the same way an Ethereum full node
-re-executes blocks locally to verify consensus. The machine that
-produced the proof can be compromised, misconfigured, or adversarial;
-if the proof verifies, the output is correct.
+participate in. Once the source code is public, any observer with a
+laptop &#x2014; a user auditing a result, a counterparty checking a
+settlement figure, a researcher reproducing an experiment &#x2014; can
+recompile and regenerate the proof, in the same way an Ethereum full
+node re-executes blocks to verify consensus. The machine that produced
+the proof can be compromised, misconfigured, or adversarial; if the
+proof verifies, the output is correct.
 
 
 # The Threat-Model Inversion
@@ -167,11 +169,11 @@ same pinning, but *visibly*, at the source line where the traced value
 is constructed, where the programmer is forced to decide how each input
 is attested.
 
-It is *shorter* in trust. The verifier must trust their own verification
-code, the cryptographic assumption underlying the chosen backend, and
-the library's implementation of the protocol. That is the trusted
-computing base. It fits in a single directory of C++ headers and &#x2014;
-crucially &#x2014; fits in the head of an individual reader.
+It is *shorter* in trust. The verifier must trust their own
+verification code, the cryptographic assumption underlying the chosen
+backend, and the library's implementation of the protocol. That is
+the entire trusted computing base. It fits in a single directory of
+C++ headers, and in the head of one reader.
 
 
 # The Thompson Lineage
@@ -206,6 +208,25 @@ application code, the people best positioned to read, review, modify,
 and extend it are the ones already writing that code. That is a
 different axis of decentralization than the one offered by distributed
 provers: it is the decentralization of *who can inspect the work*.
+
+That deeper sense of decentralization may be the one that matters
+most. It is the decentralization of **human understanding**. A
+decentralized network of 10,000 nodes running a zkVM that only 50
+cryptographers in the world actually understand how to audit is
+fundamentally centralized around those 50 humans. Counting independent
+nodes is a useful proxy; the stronger measure is the number of people
+who can read what a system actually does and form their own judgment
+about whether to trust it.
+
+Thompson's lecture is itself an instance of this. He could have left
+the trust-chain insight as a technical curiosity for the small circle
+of compiler implementers who already understood the underlying
+mechanics; instead he laid it out in a few pages of plain English,
+with a working demonstration, and made it accessible to anyone
+literate in software. Forty-two years later, the lecture is still
+pulling new readers into a conversation about supply-chain trust that
+would otherwise belong to specialists. That is the kind of
+decentralization Wrappers tries to be in continuity with.
 
 
 {% endraw %}
